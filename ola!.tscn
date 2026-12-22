@@ -1,0 +1,519 @@
+[gd_scene format=4 uid="uid://cpuj1vi3aevca"]
+
+[ext_resource type="Texture2D" uid="uid://b13qhuy0ldcky" path="res://Textures/Bloco.png" id="1_88pw0"]
+[ext_resource type="Texture2D" uid="uid://b7aq755fdrcxm" path="res://Textures/Chão.png" id="2_lkfvi"]
+[ext_resource type="Texture2D" uid="uid://d2q6bdv2pjpwu" path="res://Sprites/Caixa.png" id="2_ql4jr"]
+[ext_resource type="Texture2D" uid="uid://dkhn6p6rbssq4" path="res://Sprites/Player.png" id="3_o8avw"]
+[ext_resource type="Texture2D" uid="uid://dtno6dj40g0yg" path="res://Sprites/Chave_Vermelha.png" id="3_xcmm7"]
+[ext_resource type="AudioStream" uid="uid://c11qqgqqwmwh8" path="res://Sounds/freesound_community-key-get-39925.mp3" id="4_x72hi"]
+[ext_resource type="Texture2D" uid="uid://bua7ymsxt70tc" path="res://Textures/antigo.png" id="5_yjiwx"]
+[ext_resource type="Texture2D" uid="uid://cmubdk7dlxbhp" path="res://Sprites/Ghost.png" id="7_3oa0t"]
+[ext_resource type="AudioStream" uid="uid://bxdxn36i2w26x" path="res://Sounds/monume-retro-arcade-game-music-629809.mp3" id="7_jfmnd"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ql4jr"]
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_3oa0t"]
+vertices = PackedVector2Array(8, 8, -8, 8, -8, -8, 8, -8)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(8, -8, 8, 8, -8, 8, -8, -8)])
+agent_radius = 0.0
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_o8avw"]
+polygon = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lkfvi"]
+texture = ExtResource("1_88pw0")
+0:0/0 = 0
+0:0/0/occlusion_layer_0/polygon_0/polygon = SubResource("OccluderPolygon2D_o8avw")
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:0/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_3oa0t")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_yjiwx"]
+texture = ExtResource("3_xcmm7")
+0:0/0 = 0
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_x72hi"]
+vertices = PackedVector2Array(8, 8, -8, 8, -8, -8, 8, -8)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(8, -8, 8, 8, -8, 8, -8, -8)])
+agent_radius = 0.0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_xcmm7"]
+texture = ExtResource("2_ql4jr")
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:0/0/navigation_layer_0/polygon = SubResource("NavigationPolygon_x72hi")
+
+[sub_resource type="TileSet" id="TileSet_5h11f"]
+occlusion_layer_0/light_mask = 1
+physics_layer_0/collision_layer = 1
+physics_layer_0/physics_material = SubResource("PhysicsMaterial_ql4jr")
+navigation_layer_0/layers = 1
+sources/0 = SubResource("TileSetAtlasSource_lkfvi")
+sources/2 = SubResource("TileSetAtlasSource_xcmm7")
+sources/1 = SubResource("TileSetAtlasSource_yjiwx")
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_jfmnd"]
+vertices = PackedVector2Array(220, 348, -6, 348, 42, 346, 44, 346, 218, 204, 188, 204, 106, 202, 108, 202, -118, 316, -148, 316, -230, 314, -228, 314, -54, 74, -54, -20, -52, -4, -52, 204, 90, -148, 60, -148, 26, -150, 28, -150, 218, 266, 220, 202, 76, -180, 60, -180, 26, -182, 28, -182, 76, -116, -4, -116, 26, -118, 28, -118, -54, 76, -100, 76, -102, 74, -100, 74, -4, 346, 202, -180, 140, -180, 170, -182, 172, -182, 170, -68, 124, -68, 138, -70, 140, -70, 186, 106, 186, 76, 188, 74, 188, 156, 42, 314, 44, 268, 42, 316, 42, 268, 138, -182, -4, -118, 74, 74, 76, 28, 76, 92, 74, 76, 74, -20, 76, 26, 74, -70, 122, -68, -100, -164, -100, -116, -102, -118, -102, -164, -148, -116, -196, -118, 138, -166, 140, -118, 172, -20, 172, 28, 170, 26, 124, 28, 124, 74, 122, 76, 122, 28, 76, -68, 74, -22, 186, 154, 172, 156, 108, 154, 172, 202, -54, 202, -132, 204, -134, 202, -134, 218, -132, 234, -6, 284, -4, 316, -86, -166, -86, -198, -84, -198, -84, -164, -116, -166, -196, -164, -118, -166, -6, -116, -54, -116, -54, -118, -6, -118, -6, -180, -22, -180, -22, -182, -6, -182, -52, -212, -52, -196, -54, -196, -54, -214, 172, -214, -6, -212, 204, -166, 220, -166, 220, -164, 204, -164, 204, -148, 186, -148, 186, -150, 202, -150, 204, -182, 170, -212, 60, -182, 76, -182, 58, -182, 60, -212, 58, -212, 170, -118, 170, -134, 172, -134, 172, -118, 204, -118, 204, -116, 140, -116, 172, -22, 188, -22, 188, -20, 172, -70, 138, -164, 90, -166, 92, -164, 90, -150, 92, -132, 90, -132, 60, -150, 58, -150, 58, -180, 28, -180, -4, -182, 60, -118, 76, -118, 58, -118, 58, -148, 28, -148, -4, -150, 26, -6, 26, -38, 28, -38, 28, -22, 124, -52, 122, -52, 28, -20, 28, 74, 26, -4, 74, 92, 28, 76, 170, 202, 170, 156, 108, 156, 26, 76, 10, 76, 10, 74, 26, 74, -4, 44, -22, 44, -22, 26, -6, 26, -4, -4, -6, -4, -70, -20, -70, -22, -54, -22, -100, -68, -100, -52, -102, -52, -102, -68, -148, -22, -132, -22, -132, -20, -180, -20, -102, 26, -102, 10, -100, 10, -100, 106, -84, 106, -84, 108, -100, 108, -6, 204, -22, 204, -22, 202, -4, 202, -4, 266, -6, 234, 188, 220, 186, 220, 186, 204, 156, 204, 156, 220, 154, 220, 154, 204, 124, 204, 124, 220, 122, 220, 122, 204, 92, 204, 58, 202, 92, 220, 90, 220, 90, 204, 60, 204, 58, 266, 60, 266, 188, 268, 188, 284, 186, 284, 186, 268, 156, 268, 156, 284, 154, 284, 154, 268, 124, 268, 124, 284, 122, 284, 122, 268, 92, 268, 92, 284, 90, 284, 90, 268, 90, 346, 90, 330, 92, 330, 92, 346, 122, 346, 122, 330, 124, 330, 124, 346, 154, 346, 154, 330, 156, 330, 156, 346, 186, 346, 186, 330, 188, 330, 188, 346, -116, 284, -116, 332, -118, 332, -148, 332, -150, 332, -150, 316, -262, 316, -260, 314, -262, 282, -260, 284, -196, 282, -230, 284, -166, 314, -166, 298, -164, 298, -164, 314, -134, 140, -182, 140, -182, 138, -134, 138, -164, 92, -164, 108, -166, 108, -166, 60, -212, -20, -212, -4, -214, -4, -214, -22, -198, -22, -182, -20, -198, -38, -196, -38, -196, -22, -150, -22, -150, -68, -166, -68, -166, -70, -150, -70, -150, -116, -214, -116, -214, -118, -198, -118, -198, -164, -262, -164, -262, -166, -246, -166, -246, -182, -244, -182, -244, -166, -182, -166, -182, -196, -198, -196, -198, -198, -180, -198, -180, -166, -118, -196, -134, -196, -134, -214, -116, -214, -148, -70, -6, -70, -148, -68, 186, 108, 106, 106, 108, 108, 106, 138, -132, 74, -102, 76, -54, 140, -54, 138, -100, 138, -102, 140, -132, 76, 218, 346, 218, 268, -4, 268, 28, -212, 26, -212, 26, -148, -4, -148, 106, 140, -54, -68, -52, -6, 26, -180, -4, -180, -4, 314, -6, 236, 28, 138, 26, 140, -52, -68, -102, 28, -134, 26, -132, 28, -134, 90, -132, 172, -134, 92, -198, 314, -228, 284, -198, 284, -196, 314, -118, 314, -118, 282, -6, 282, -134, 236, -134, 220, -164, 218, -166, 220, -166, 170, -164, 172, -134, 170, -164, 90, -164, 58, -196, 58, -198, 60, -198, 26, -196, 28, -182, 26, -180, 28, -4, -68, -4, -212)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 5, 6, 7), PackedInt32Array(8, 9, 10, 11), PackedInt32Array(12, 13, 14, 15), PackedInt32Array(16, 17, 18, 19), PackedInt32Array(20, 4, 21, 0), PackedInt32Array(22, 23, 24, 25), PackedInt32Array(26, 27, 28, 29), PackedInt32Array(30, 31, 32, 33), PackedInt32Array(34, 2, 1), PackedInt32Array(35, 36, 37, 38), PackedInt32Array(39, 40, 41, 42), PackedInt32Array(43, 44, 45, 46), PackedInt32Array(47, 48, 3, 49), PackedInt32Array(48, 47, 50), PackedInt32Array(51, 37, 36), PackedInt32Array(52, 28, 27), PackedInt32Array(53, 54, 55, 56), PackedInt32Array(54, 53, 57, 58), PackedInt32Array(59, 41, 40, 60), PackedInt32Array(61, 62, 63, 64), PackedInt32Array(63, 62, 65, 66), PackedInt32Array(67, 51, 36, 68), PackedInt32Array(69, 70, 71, 39), PackedInt32Array(71, 70, 72, 58), PackedInt32Array(73, 45, 44, 74), PackedInt32Array(73, 74, 75, 72), PackedInt32Array(58, 72, 75), PackedInt32Array(58, 75, 54), PackedInt32Array(76, 58, 57, 77), PackedInt32Array(78, 46, 79, 80), PackedInt32Array(81, 21, 4), PackedInt32Array(82, 15, 83, 84), PackedInt32Array(85, 84, 83, 86), PackedInt32Array(34, 1, 87, 88), PackedInt32Array(89, 90, 91, 92), PackedInt32Array(89, 92, 61, 93), PackedInt32Array(93, 61, 64), PackedInt32Array(93, 64, 94, 95), PackedInt32Array(96, 97, 98, 99), PackedInt32Array(100, 101, 102, 103), PackedInt32Array(104, 105, 106, 107), PackedInt32Array(104, 107, 108, 109), PackedInt32Array(110, 111, 112, 113), PackedInt32Array(114, 115, 116, 117), PackedInt32Array(113, 114, 117, 35), PackedInt32Array(110, 113, 35), PackedInt32Array(118, 110, 35), PackedInt32Array(38, 118, 35), PackedInt32Array(108, 38, 37, 119), PackedInt32Array(120, 121, 22), PackedInt32Array(120, 22, 122), PackedInt32Array(123, 120, 122, 124), PackedInt32Array(125, 126, 127, 128), PackedInt32Array(128, 129, 130, 131), PackedInt32Array(125, 128, 131), PackedInt32Array(68, 125, 131), PackedInt32Array(132, 133, 134, 69), PackedInt32Array(132, 69, 39), PackedInt32Array(135, 132, 39), PackedInt32Array(42, 135, 39), PackedInt32Array(131, 42, 41, 136), PackedInt32Array(68, 131, 136, 67), PackedInt32Array(137, 67, 136, 138), PackedInt32Array(139, 137, 138, 140), PackedInt32Array(140, 141, 16), PackedInt32Array(139, 140, 16), PackedInt32Array(142, 139, 16), PackedInt32Array(142, 16, 143), PackedInt32Array(23, 142, 143, 144), PackedInt32Array(24, 23, 144), PackedInt32Array(24, 144, 145, 146), PackedInt32Array(147, 148, 26), PackedInt32Array(147, 26, 149), PackedInt32Array(17, 147, 149, 150), PackedInt32Array(18, 17, 150), PackedInt32Array(18, 150, 151, 152), PackedInt32Array(153, 154, 155, 156), PackedInt32Array(40, 157, 158, 60), PackedInt32Array(59, 60, 76), PackedInt32Array(77, 59, 76), PackedInt32Array(156, 77, 57, 159), PackedInt32Array(153, 156, 159), PackedInt32Array(153, 159, 160, 161), PackedInt32Array(55, 162, 56), PackedInt32Array(160, 53, 56, 163), PackedInt32Array(79, 81, 164, 165), PackedInt32Array(80, 79, 165), PackedInt32Array(80, 165, 166), PackedInt32Array(167, 168, 169, 170), PackedInt32Array(171, 172, 173, 174), PackedInt32Array(175, 171, 174, 176), PackedInt32Array(13, 177, 178, 179), PackedInt32Array(180, 181, 182, 183), PackedInt32Array(184, 185, 186, 187), PackedInt32Array(188, 189, 190, 33), PackedInt32Array(191, 192, 193, 194), PackedInt32Array(195, 196, 197, 198), PackedInt32Array(195, 198, 199, 200), PackedInt32Array(5, 201, 202, 203), PackedInt32Array(6, 5, 203), PackedInt32Array(6, 203, 204), PackedInt32Array(204, 205, 206, 207), PackedInt32Array(6, 204, 207), PackedInt32Array(6, 207, 208), PackedInt32Array(208, 209, 210, 211), PackedInt32Array(6, 208, 211), PackedInt32Array(6, 211, 212, 213), PackedInt32Array(212, 214, 215, 216), PackedInt32Array(213, 212, 216), PackedInt32Array(213, 216, 217), PackedInt32Array(218, 213, 217, 219), PackedInt32Array(220, 221, 222, 223), PackedInt32Array(224, 225, 226, 227), PackedInt32Array(228, 229, 230, 231), PackedInt32Array(232, 233, 234, 235), PackedInt32Array(236, 237, 238, 239), PackedInt32Array(240, 241, 242, 243), PackedInt32Array(244, 245, 246, 247), PackedInt32Array(248, 249, 250, 251), PackedInt32Array(252, 253, 254, 8), PackedInt32Array(9, 255, 256, 257), PackedInt32Array(10, 9, 257), PackedInt32Array(10, 257, 258, 259), PackedInt32Array(259, 258, 260, 261), PackedInt32Array(261, 260, 262, 263), PackedInt32Array(264, 265, 266, 267), PackedInt32Array(268, 269, 270, 271), PackedInt32Array(272, 273, 274, 275), PackedInt32Array(276, 277, 278, 279), PackedInt32Array(276, 279, 280, 281), PackedInt32Array(280, 282, 283, 284), PackedInt32Array(281, 280, 284), PackedInt32Array(281, 284, 285, 187), PackedInt32Array(286, 287, 288, 289), PackedInt32Array(290, 291, 292, 293), PackedInt32Array(294, 295, 296, 297), PackedInt32Array(297, 298, 299, 300), PackedInt32Array(294, 297, 300), PackedInt32Array(294, 300, 301, 94), PackedInt32Array(302, 303, 304, 305), PackedInt32Array(302, 305, 306, 301), PackedInt32Array(307, 308, 309, 310), PackedInt32Array(307, 310, 93, 95), PackedInt32Array(306, 95, 94), PackedInt32Array(301, 306, 94), PackedInt32Array(294, 94, 66, 293), PackedInt32Array(290, 293, 66, 65), PackedInt32Array(290, 65, 311, 289), PackedInt32Array(286, 289, 311), PackedInt32Array(286, 311, 312, 313), PackedInt32Array(108, 119, 123), PackedInt32Array(46, 78, 314), PackedInt32Array(43, 46, 314), PackedInt32Array(315, 43, 314, 316), PackedInt32Array(317, 315, 316, 80), PackedInt32Array(318, 32, 31, 319), PackedInt32Array(15, 82, 320), PackedInt32Array(321, 15, 320), PackedInt32Array(322, 321, 320, 323), PackedInt32Array(322, 323, 319, 194), PackedInt32Array(191, 194, 319), PackedInt32Array(31, 191, 319), PackedInt32Array(318, 319, 324), PackedInt32Array(0, 325, 326), PackedInt32Array(20, 0, 326), PackedInt32Array(219, 20, 326, 220), PackedInt32Array(219, 220, 223), PackedInt32Array(219, 223, 224), PackedInt32Array(219, 224, 227), PackedInt32Array(219, 227, 228), PackedInt32Array(219, 228, 231), PackedInt32Array(219, 231, 232), PackedInt32Array(219, 232, 235), PackedInt32Array(219, 235, 48, 218), PackedInt32Array(199, 218, 48, 50), PackedInt32Array(199, 50, 327), PackedInt32Array(251, 325, 0), PackedInt32Array(317, 80, 166), PackedInt32Array(14, 13, 179), PackedInt32Array(25, 122, 22), PackedInt32Array(328, 25, 24, 329), PackedInt32Array(29, 149, 26), PackedInt32Array(151, 29, 28, 330), PackedInt32Array(152, 151, 330), PackedInt32Array(152, 330, 331), PackedInt32Array(317, 166, 7, 332), PackedInt32Array(14, 179, 333, 334), PackedInt32Array(19, 143, 16), PackedInt32Array(145, 19, 18, 335), PackedInt32Array(146, 145, 335), PackedInt32Array(146, 335, 336, 103), PackedInt32Array(200, 199, 327), PackedInt32Array(248, 251, 0), PackedInt32Array(200, 327, 337, 338), PackedInt32Array(247, 248, 0), PackedInt32Array(164, 81, 4), PackedInt32Array(7, 164, 4), PackedInt32Array(7, 6, 332), PackedInt32Array(339, 317, 332, 340), PackedInt32Array(339, 340, 167, 163), PackedInt32Array(160, 163, 167, 170), PackedInt32Array(160, 170, 161), PackedInt32Array(334, 153, 161, 175), PackedInt32Array(334, 175, 176), PackedInt32Array(334, 176, 14), PackedInt32Array(341, 334, 333), PackedInt32Array(244, 247, 0), PackedInt32Array(15, 321, 30), PackedInt32Array(12, 15, 30), PackedInt32Array(33, 12, 30), PackedInt32Array(33, 32, 342), PackedInt32Array(188, 33, 342), PackedInt32Array(343, 188, 342, 344), PackedInt32Array(345, 343, 344, 318), PackedInt32Array(345, 318, 324), PackedInt32Array(345, 324, 346, 347), PackedInt32Array(243, 244, 0), PackedInt32Array(11, 348, 8), PackedInt32Array(349, 11, 10, 263), PackedInt32Array(349, 263, 262), PackedInt32Array(350, 349, 262), PackedInt32Array(350, 262, 351, 348), PackedInt32Array(8, 348, 351), PackedInt32Array(8, 351, 264), PackedInt32Array(8, 264, 267), PackedInt32Array(8, 267, 352), PackedInt32Array(252, 8, 352), PackedInt32Array(252, 352, 353), PackedInt32Array(252, 353, 354, 87), PackedInt32Array(88, 87, 354), PackedInt32Array(88, 354, 338, 337), PackedInt32Array(240, 243, 0), PackedInt32Array(239, 240, 0), PackedInt32Array(108, 123, 124), PackedInt32Array(108, 124, 328), PackedInt32Array(236, 239, 0), PackedInt32Array(3, 236, 0), PackedInt32Array(3, 2, 49), PackedInt32Array(337, 47, 49, 88), PackedInt32Array(86, 200, 338, 355), PackedInt32Array(86, 355, 356), PackedInt32Array(85, 86, 356), PackedInt32Array(357, 85, 356, 358), PackedInt32Array(357, 358, 359, 360), PackedInt32Array(360, 359, 361, 346), PackedInt32Array(346, 361, 268), PackedInt32Array(346, 268, 271), PackedInt32Array(346, 271, 347), PackedInt32Array(362, 345, 347, 272), PackedInt32Array(362, 272, 275), PackedInt32Array(363, 362, 275), PackedInt32Array(364, 363, 275, 365), PackedInt32Array(364, 365, 366, 367), PackedInt32Array(367, 366, 368, 369), PackedInt32Array(187, 369, 368, 281), PackedInt32Array(184, 187, 285), PackedInt32Array(313, 184, 285, 286), PackedInt32Array(183, 313, 312), PackedInt32Array(180, 183, 312), PackedInt32Array(333, 180, 312), PackedInt32Array(341, 333, 312), PackedInt32Array(370, 341, 312), PackedInt32Array(27, 370, 312, 96), PackedInt32Array(27, 96, 99, 52), PackedInt32Array(52, 99, 100, 331), PackedInt32Array(152, 331, 100), PackedInt32Array(336, 152, 100, 103), PackedInt32Array(146, 103, 109, 371), PackedInt32Array(371, 109, 108), PackedInt32Array(329, 371, 108), PackedInt32Array(329, 108, 328)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-304, -244, -304, -244, -302, 373, 261, 369, 261, -238)])
+parsed_collision_mask = 9
+source_geometry_mode = 1
+agent_radius = 7.0
+
+[sub_resource type="GDScript" id="GDScript_xcmm7"]
+resource_name = "Chaves"
+script/source = "extends Area2D
+
+@onready var player: CharacterBody2D = $\"../../Player\"
+
+
+
+func _physics_process(delta: float) -> void:
+	$Chave_Vermelha.rotation += 0.115
+
+	if player.Chaves >= player.Objetivo:
+		NovoDia()
+
+func NovoDia():
+	$Chave_Vermelha.scale = Vector2(1.0, 1.0)
+	await get_tree().create_timer(0.125).timeout
+
+	if self.name == \"Chave_1\":
+		if not player.Objetivo >= 1:
+			self.visible = false
+		else:
+			self.visible = true
+
+	if self.name == \"Chave_2\":
+		if not player.Objetivo >= 2:
+			self.visible = false
+		else:
+			self.visible = true
+
+	if self.name == \"Chave_3\":
+		if not player.Objetivo >= 3:
+			self.visible = false
+		else:
+			self.visible = true
+
+	if self.name == \"Chave_4\":
+		if not player.Objetivo >= 4:
+			self.visible = false
+		else:
+			self.visible = true
+
+	if self.name == \"Chave_5\":
+		if not player.Objetivo >= 5:
+			self.visible = false
+		else:
+			self.visible = true
+
+	if self.name == \"Chave_6\":
+		if not player.Objetivo >= 6:
+			self.visible = false
+		else:
+			self.visible = true
+
+	if self.name == \"Chave_7\":
+		if not player.Objetivo >= 7:
+			self.visible = false
+		else:
+			self.visible = true
+
+func _ready():
+	body_entered.connect(_on_body_entered)
+	NovoDia()
+
+func _on_body_entered(body):
+		if body.name == \"Player\" and visible == true:
+			var tween := create_tween()
+			$\"../Sound\".play()
+
+			tween.tween_property($Chave_Vermelha, \"scale\", Vector2(1.75, 1.75), 0.35)
+			await get_tree().create_timer(0.35).timeout
+
+			player.Chaves += 1
+
+			self.visible = false
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bx8n8"]
+size = Vector2(14, 14)
+
+[sub_resource type="GDScript" id="GDScript_5iqjx"]
+resource_name = "Player"
+script/source = "extends CharacterBody2D
+
+var Chaves = 0
+var Dias = 0
+
+var Objetivo = 0
+
+const SPEED = 85.0
+const JUMP_VELOCITY = -400.0
+
+func _ready() -> void:
+	NovoDia()
+
+func _physics_process(delta: float) -> void:
+	var direction_X := Input.get_axis(\"ui_left\", \"ui_right\")
+	var direction_Y := Input.get_axis(\"ui_up\", \"ui_down\")
+	if direction_X:
+		velocity.x = direction_X * SPEED
+	else:
+		velocity.x = move_toward(velocity.x, 0, SPEED)
+
+	if direction_Y:
+		velocity.y = direction_Y * SPEED
+	else:
+		velocity.y = move_toward(velocity.y, 0, SPEED)
+
+	move_and_slide()
+
+	if Chaves >= Objetivo:
+		NovoDia()
+
+func NovoDia():
+	Objetivo = randi_range(4, 7)
+	self.position = Vector2(-16.0, -224.0)
+
+	Chaves = 0
+	Dias += 1
+"
+
+[sub_resource type="Gradient" id="Gradient_o8avw"]
+offsets = PackedFloat32Array(0, 0.3554217)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_bx8n8"]
+gradient = SubResource("Gradient_o8avw")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="GDScript" id="GDScript_yjiwx"]
+resource_name = "Total"
+script/source = "extends Label
+
+@onready var player: CharacterBody2D = $\"../..\"
+
+func _physics_process(delta: float) -> void:
+	if self.name == \"Chaves_Total\":
+		self.text = str(player.Chaves) + \"/\" + str(player.Objetivo)
+
+	if self.name == \"Dias_Total\":
+		self.text = \"Day \" + str(player.Dias)
+"
+
+[sub_resource type="GDScript" id="GDScript_jfmnd"]
+resource_name = "Boss"
+script/source = "extends CharacterBody2D
+
+
+const SPEED = 100.0
+const JUMP_VELOCITY = -400.0
+
+@onready var player: CharacterBody2D = $\"../Player\"
+@onready var Agente: NavigationAgent2D = $Agente
+
+
+func _physics_process(delta: float) -> void:
+	if not player:
+		return
+
+	Agente.target_position = player.global_position
+
+	var Direction = global_position.direction_to(Agente.get_next_path_position())
+	velocity = Direction * SPEED * (player.Dias * 0.35 / 1.35)
+	move_and_slide()
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x72hi"]
+size = Vector2(12, 12)
+
+[sub_resource type="GDScript" id="GDScript_bx8n8"]
+resource_name = "Morte"
+script/source = "extends Area2D
+
+
+func _ready() -> void:
+	body_entered.connect(_on_body_entered)
+
+func _on_body_entered(body):
+		if body.name == \"Player\":
+			$\"../../Player/Camera/Morte_Ja_era\".visible = true
+			get_tree().paused = true
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b7har"]
+size = Vector2(14, 14)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_noisy"]
+size = Vector2(12, 12)
+
+[node name="Ola!" type="Node2D" unique_id=516831747]
+
+[node name="Mapa" type="Node2D" parent="." unique_id=438553455]
+z_index = 2
+
+[node name="16xMap" type="TileMapLayer" parent="Mapa" unique_id=455704979 groups=["navigation_polygon_source_geometry_group"]]
+visibility_layer = 3
+z_index = 2
+texture_filter = 1
+tile_map_data = PackedByteArray("AADy/wcAAAAAAAAAAADy/wYAAAAAAAAAAADy/wUAAAAAAAAAAADy/wQAAAAAAAAAAADy/wMAAAAAAAAAAADy/wIAAAAAAAAAAADy/wEAAAAAAAAAAADy/wAAAAAAAAAAAADy////AAAAAAAAAADy//7/AAAAAAAAAADy//3/AAAAAAAAAADy//z/AAAAAAAAAADy//n/AAAAAAAAAAD0//j/AAAAAAAAAAD1//j/AAAAAAAAAAD2//j/AAAAAAAAAAD4//j/AAAAAAAAAAD5//j/AAAAAAAAAAD6//j/AAAAAAAAAAD7//j/AAAAAAAAAAD8//j/AAAAAAAAAAD9//j/AAAAAAAAAAAEAPj/AAAAAAAAAAAFAPj/AAAAAAAAAAAGAPj/AAAAAAAAAAAHAPj/AgAAAAAAAAAIAPj/AgAAAAAAAAAKAPj/AAAAAAAAAAALAPj/AAAAAAAAAAAMAPj/AAAAAAAAAAANAPj/AAAAAAAAAAANAPn/AAAAAAAAAAANAPr/AAAAAAAAAAANAPv/AAAAAAAAAAANAPz/AAAAAAAAAAANAP3/AAAAAAAAAAANAP7/AAAAAAAAAAANAP//AAAAAAAAAAANAAAAAgAAAAAAAAANAAEAAgAAAAAAAAANAAIAAAAAAAAAAAANAAMAAAAAAAAAAAANAAQAAAAAAAAAAAANAAUAAAAAAAAAAAANAAYAAAAAAAAAAAANAAcAAAAAAAAAAAAGAAcAAAAAAAAAAAAFAAcAAAAAAAAAAAAEAAcAAAAAAAAAAAADAAcAAAAAAAAAAAACAAcAAAAAAAAAAAABAAcAAAAAAAAAAAD+/wcAAAAAAAAAAAD8/wcAAAAAAAAAAAD6/wcAAAAAAAAAAAD5/wcAAAAAAAAAAAD3/wcAAAAAAAAAAAD2/wcAAAAAAAAAAAD1/wcAAAAAAAAAAAD0/wcAAAAAAAAAAADz/wcAAAAAAAAAAADz/wUAAAAAAAAAAAD0/wUAAAAAAAAAAAD1/wUAAAAAAAAAAAD2/wUAAAAAAAAAAAD3/wUAAAAAAAAAAAD3/wQAAAAAAAAAAAD0/wMAAAAAAAAAAAD1/wMAAAAAAAAAAAD1/wIAAAAAAAAAAAD0/wIAAAAAAAAAAAD3/wIAAAAAAAAAAAD3/wEAAAAAAAAAAAD3/wAAAAAAAAAAAAD2/wAAAAAAAAAAAAD1/wAAAAAAAAAAAADz/wAAAAAAAAAAAADz/wEAAAAAAAAAAADz/wIAAAAAAAAAAADz/wMAAAAAAAAAAAD5/wYAAAAAAAAAAAD5/wUAAAAAAAAAAAD5/wQAAAAAAAAAAAD5/wMAAAAAAAAAAAD5/wEAAAAAAAAAAAD+/wAAAAAAAAAAAAD+////AAAAAAAAAAD+//7/AAAAAAAAAAABAP7/AAAAAAAAAAABAP//AAAAAAAAAAABAAAAAAAAAAAAAAABAAEAAAAAAAAAAAD+/wEAAAAAAAAAAAAAAAEAAAAAAAAAAAD///7/AAAAAAAAAAD+//z/AAAAAAAAAAD///z/AAAAAAAAAAAAAPz/AAAAAAAAAAABAPz/AAAAAAAAAAD+/wMAAAAAAAAAAAD//wMAAAAAAAAAAAAAAAMAAAAAAAAAAAABAAMAAAAAAAAAAAD7/wUAAAAAAAAAAAD8/wUAAAAAAAAAAAD+/wUAAAAAAAAAAAD//wUAAAAAAAAAAAAAAAUAAAAAAAAAAAABAAUAAAAAAAAAAAADAAUAAAAAAAAAAAAEAAUAAAAAAAAAAAAFAAUAAAAAAAAAAAAGAAUAAAAAAAAAAAAIAAUAAAAAAAAAAAAJAAUAAAAAAAAAAAAKAAUAAAAAAAAAAAALAAUAAAAAAAAAAAD8/wQAAAAAAAAAAAD8/wMAAAAAAAAAAAD7/wMAAAAAAAAAAAD//wQAAAAAAAAAAAAAAAQAAAAAAAAAAAADAAQAAAAAAAAAAAADAAMAAAAAAAAAAAAEAAMAAAAAAAAAAAD7/wEAAAAAAAAAAAD7/wAAAAAAAAAAAAD7////AAAAAAAAAAD7//7/AAAAAAAAAAD7//3/AAAAAAAAAAD8/wEAAAAAAAAAAAD8/wAAAAAAAAAAAAD8////AAAAAAAAAAD8//7/AAAAAAAAAAD8//3/AAAAAAAAAAADAAEAAAAAAAAAAAADAAAAAAAAAAAAAAADAP//AAAAAAAAAAADAP7/AAAAAAAAAAADAP3/AAAAAAAAAAAEAP3/AAAAAAAAAAAEAP7/AAAAAAAAAAAEAP//AAAAAAAAAAAEAAAAAAAAAAAAAAAEAAEAAAAAAAAAAAD5/wAAAAAAAAAAAAD5//7/AAAAAAAAAAD5//3/AAAAAAAAAAD3////AAAAAAAAAAD3//7/AAAAAAAAAAD4//7/AAAAAAAAAAD4//3/AAAAAAAAAAD3//3/AAAAAAAAAAD2//3/AAAAAAAAAAD2//7/AAAAAAAAAAD2////AAAAAAAAAAD0//7/AAAAAAAAAAD0//3/AAAAAAAAAAD+/wYAAAAAAAAAAAD//wYAAAAAAAAAAAAAAAYAAAAAAAAAAAABAAYAAAAAAAAAAAD7/wcAAAAAAAAAAADz//v/AAAAAAAAAADz//r/AAAAAAAAAAD1//v/AAAAAAAAAAD1//r/AAAAAAAAAAD2//v/AAAAAAAAAAD2//r/AAAAAAAAAAD4//v/AAAAAAAAAAD4//r/AAAAAAAAAAD5//v/AAAAAAAAAAD5//r/AAAAAAAAAAD7//v/AAAAAAAAAAD7//r/AAAAAAAAAAD8//v/AAAAAAAAAAD8//r/AAAAAAAAAAD+//v/AAAAAAAAAAD+//r/AAAAAAAAAAAAAPv/AAAAAAAAAAABAPv/AAAAAAAAAAABAPr/AAAAAAAAAAAAAPr/AAAAAAAAAAD///r/AAAAAAAAAAD///v/AAAAAAAAAAADAPv/AAAAAAAAAAADAPr/AAAAAAAAAAAEAPr/AAAAAAAAAAAEAPv/AAAAAAAAAAAGAPv/AAAAAAAAAAAGAPr/AAAAAAAAAAAHAPr/AAAAAAAAAAAHAPv/AAAAAAAAAAAJAPv/AAAAAAAAAAAJAPr/AAAAAAAAAAAKAPr/AAAAAAAAAAAKAPv/AAAAAAAAAAAMAPv/AAAAAAAAAAAMAPr/AAAAAAAAAAAGAAQAAAAAAAAAAAAGAAMAAAAAAAAAAAAGAAEAAAAAAAAAAAAGAAAAAAAAAAAAAAAGAP7/AAAAAAAAAAAGAP3/AAAAAAAAAAAHAAEAAAAAAAAAAAAHAAAAAAAAAAAAAAAIAPz/AAAAAAAAAAAIAPv/AAAAAAAAAAAHAP7/AAAAAAAAAAAIAP7/AAAAAAAAAAAJAP7/AAAAAAAAAAAKAP7/AAAAAAAAAAAKAP3/AAAAAAAAAAAMAP3/AAAAAAAAAAAMAP7/AAAAAAAAAAAMAP//AAAAAAAAAAAMAAAAAAAAAAAAAAALAAAAAAAAAAAAAAAKAAAAAAAAAAAAAAAJAAAAAAAAAAAAAAAJAAEAAAAAAAAAAAAKAAEAAAAAAAAAAAALAAEAAAAAAAAAAAAMAAEAAAAAAAAAAAAHAAMAAAAAAAAAAAAIAAMAAAAAAAAAAAAJAAMAAAAAAAAAAAAKAAMAAAAAAAAAAAALAAMAAAAAAAAAAAAIAAYAAAAAAAAAAAAJAAYAAAAAAAAAAAAKAAYAAAAAAAAAAAALAAYAAAAAAAAAAAAAAAIAAgAAAAAAAAD//wIAAgAAAAAAAAD+/wIAAgAAAAAAAAD//wEAAgAAAAAAAAD+/wQAAgAAAAAAAAABAAQAAgAAAAAAAAAGAAIAAgAAAAAAAAAHAAIAAgAAAAAAAAAEAAQAAgAAAAAAAAAFAAQAAgAAAAAAAAD6//3/AgAAAAAAAAD6//z/AgAAAAAAAAD7//z/AgAAAAAAAAD5//z/AgAAAAAAAAD6//v/AgAAAAAAAADz/wQAAgAAAAAAAAD0/wQAAgAAAAAAAAD1/wQAAgAAAAAAAADz/wYAAgAAAAAAAAD0/wYAAgAAAAAAAADz////AgAAAAAAAADz//7/AgAAAAAAAADz//n/AgAAAAAAAAD0//n/AgAAAAAAAAD0//r/AgAAAAAAAAD1//n/AgAAAAAAAAAKAPz/AgAAAAAAAAAJAPz/AgAAAAAAAAAJAP3/AgAAAAAAAAAIAP3/AgAAAAAAAAAHAP3/AgAAAAAAAAAHAPz/AgAAAAAAAAAGAPz/AgAAAAAAAAAMAPn/AgAAAAAAAAABAPn/AgAAAAAAAAACAPn/AgAAAAAAAAADAPn/AgAAAAAAAAACAPr/AgAAAAAAAAAEAPn/AgAAAAAAAAD8/wgAAAAAAAAAAAD8/wkAAAAAAAAAAAD+/wgAAAAAAAAAAAD+/wkAAAAAAAAAAAD//wkAAAAAAAAAAAABAAkAAAAAAAAAAAACAAkAAAAAAAAAAAADAAkAAAAAAAAAAAAEAAkAAAAAAAAAAAAFAAkAAAAAAAAAAAAGAAkAAAAAAAAAAAAIAAkAAAAAAAAAAAAJAAkAAAAAAAAAAAAKAAkAAAAAAAAAAAANAAkAAAAAAAAAAAANAAgAAAAAAAAAAAAKAAgAAAAAAAAAAAAJAAgAAAAAAAAAAAAIAAgAAAAAAAAAAAAGAAgAAAAAAAAAAAAFAAgAAAAAAAAAAAAEAAgAAAAAAAAAAAADAAgAAAAAAAAAAAACAAgAAAAAAAAAAAD7/wkAAAAAAAAAAAD6/wkAAAAAAAAAAAD5/wkAAAAAAAAAAAD4/wkAAAAAAAAAAAD3/wkAAAAAAAAAAADy/wkAAAAAAAAAAADx/wkAAAAAAAAAAADw/wkAAAAAAAAAAADw/wgAAAAAAAAAAADx/wgAAAAAAAAAAADy/wgAAAAAAAAAAAD1/wgAAAAAAAAAAAD5/wgAAAAAAAAAAAD6/wgAAAAAAAAAAAD7/wgAAAAAAAAAAADw/wcAAAAAAAAAAADw/wYAAAAAAAAAAADw/wUAAgAAAAAAAADw/wQAAgAAAAAAAADw/wMAAAAAAAAAAADw/wIAAAAAAAAAAADx/wcAAAAAAAAAAADx/wYAAAAAAAAAAADx/wUAAAAAAAAAAADx/wQAAAAAAAAAAADx/wMAAAAAAAAAAADx/wIAAAAAAAAAAADx/wEAAAAAAAAAAADx/wAAAAAAAAAAAADx////AAAAAAAAAADx//7/AAAAAAAAAADx//3/AAAAAAAAAADx//z/AAAAAAAAAADx//n/AAAAAAAAAADx//j/AAAAAAAAAADw//n/AAAAAAAAAADw//r/AAAAAAAAAADw//v/AAAAAAAAAADw//z/AAAAAAAAAADw//3/AAAAAAAAAADw//7/AAAAAAAAAADw////AgAAAAAAAADw/wAAAgAAAAAAAADw/wEAAAAAAAAAAADw//j/AAAAAAAAAADw//f/AAAAAAAAAADz//f/AAAAAAAAAAD0//f/AAAAAAAAAAD1//f/AAAAAAAAAAD2//f/AAAAAAAAAAD4//f/AAAAAAAAAAD5//f/AAAAAAAAAAD6//f/AgAAAAAAAAD7//f/AgAAAAAAAAD8//f/AAAAAAAAAAD9//f/AAAAAAAAAAD///f/AAAAAAAAAAABAPf/AAAAAAAAAAADAPf/AAAAAAAAAAAEAPf/AAAAAAAAAAAFAPf/AAAAAAAAAAAGAPf/AgAAAAAAAAAHAPf/AgAAAAAAAAAIAPf/AgAAAAAAAAAKAPf/AAAAAAAAAAAOAPj/AgAAAAAAAAALAPf/AAAAAAAAAAAMAPf/AAAAAAAAAAANAPf/AAAAAAAAAAAOAPf/AgAAAAAAAAAOAPn/AAAAAAAAAAAOAPr/AAAAAAAAAAAOAPv/AAAAAAAAAAAOAPz/AAAAAAAAAAAOAP3/AAAAAAAAAAAOAP7/AgAAAAAAAAAOAP//AgAAAAAAAAAOAAAAAgAAAAAAAAAOAAEAAgAAAAAAAAAOAAIAAAAAAAAAAAAOAAMAAAAAAAAAAAAOAAQAAAAAAAAAAAAOAAUAAAAAAAAAAAAOAAYAAgAAAAAAAAAOAAcAAgAAAAAAAAAOAAgAAAAAAAAAAAAOAAkAAAAAAAAAAAD+/woAAAAAAAAAAAD+/wsAAAAAAAAAAAD9/wsAAAAAAAAAAAD8/wsAAAAAAAAAAAD7/wsAAAAAAAAAAAD6/wsAAAAAAAAAAAD5/wsAAAAAAAAAAAD1/wsAAAAAAAAAAAD0/wsAAAAAAAAAAADx/wsAAAAAAAAAAADw/wsAAAAAAAAAAAD3/woAAAAAAAAAAAD0/woAAAAAAAAAAADz/woAAAAAAAAAAADw/woAAAAAAAAAAAD3/w0AAAAAAAAAAAD4/w0AAAAAAAAAAAD5/w0AAAAAAAAAAAD6/w0AAAAAAAAAAAD7/w0AAAAAAAAAAAD9/w0AAAAAAAAAAAD+/w0AAAAAAAAAAAD//w0AAAAAAAAAAAD//wsAAAAAAAAAAAABAA0AAAAAAAAAAAABAAwAAAAAAAAAAAABAAsAAAAAAAAAAAD2/w0AAAAAAAAAAADz/w0AAAAAAAAAAADy/w0AAAAAAAAAAADx/w0AAAAAAAAAAADw/w0AAAAAAAAAAADw/wwAAAAAAAAAAADx/wwAAAAAAAAAAAD0/wwAAAAAAAAAAAD1/wwAAAAAAAAAAAD2/wwAAAAAAAAAAAD6/w4AAAAAAAAAAAD7/w4AAAAAAAAAAAD8/w4AAAAAAAAAAAD9/w4AAAAAAAAAAAD+/w4AAAAAAAAAAAD//w4AAAAAAAAAAAD5/w4AAAAAAAAAAAD4/w4AAAAAAAAAAAD3/w4AAAAAAAAAAAD2/w4AAgAAAAAAAADz/w4AAAAAAAAAAADy/w4AAAAAAAAAAADx/w4AAAAAAAAAAADw/w4AAAAAAAAAAAACAA0AAAAAAAAAAAACAAwAAAAAAAAAAAACAAsAAAAAAAAAAAACAAoAAAAAAAAAAAADAAoAAAAAAAAAAAADAAsAAAAAAAAAAAADAAwAAAAAAAAAAAADAA0AAAAAAAAAAAD3/wwAAgAAAAAAAAABAAoAAgAAAAAAAAD8/w0AAgAAAAAAAADx/woAAgAAAAAAAADy/woAAgAAAAAAAADy/wsAAgAAAAAAAADz/wwAAgAAAAAAAADy/wwAAgAAAAAAAADz/wsAAgAAAAAAAADz/wkAAgAAAAAAAAD0/wkAAgAAAAAAAADz/wgAAgAAAAAAAAD0/wgAAgAAAAAAAAD0/w4AAgAAAAAAAAD1/w4AAgAAAAAAAAD1/w0AAgAAAAAAAAD0/w0AAgAAAAAAAADy//r/AgAAAAAAAADy//v/AgAAAAAAAADx//v/AgAAAAAAAADx//r/AgAAAAAAAADy//f/AgAAAAAAAADx//f/AgAAAAAAAADz//j/AgAAAAAAAADy//j/AgAAAAAAAAAAAAcAAgAAAAAAAAAAAAgAAgAAAAAAAAD//wgAAgAAAAAAAAD//wcAAgAAAAAAAAABAAgAAgAAAAAAAAAAAAkAAgAAAAAAAAADAPj/AgAAAAAAAAACAPj/AgAAAAAAAAABAPj/AgAAAAAAAAACAPf/AgAAAAAAAAD+//j/AgAAAAAAAAD+//f/AgAAAAAAAAD///j/AgAAAAAAAAD1/woAAAAAAAAAAAD1/wkAAAAAAAAAAAD2//X/AAAAAAAAAAD3//X/AAAAAAAAAAD4//X/AAAAAAAAAAD5//X/AAAAAAAAAAD5//T/AAAAAAAAAAD4//T/AAAAAAAAAAD3//T/AAAAAAAAAAD2//T/AAAAAAAAAAD1//T/AAAAAAAAAAD1//X/AAAAAAAAAAD7//X/AAAAAAAAAAD7//T/AAAAAAAAAAD8//T/AAAAAAAAAAD8//X/AAAAAAAAAADz//X/AAAAAAAAAADz//T/AAAAAAAAAADy//T/AgAAAAAAAADy//X/AgAAAAAAAADy//b/AAAAAAAAAAD8//b/AAAAAAAAAAABAA8AAAAAAAAAAAABABAAAAAAAAAAAAACABAAAAAAAAAAAAACAA8AAAAAAAAAAAD//xAAAAAAAAAAAAD+/xAAAgAAAAAAAAD9/xAAAAAAAAAAAAD8/xAAAAAAAAAAAAD7/xAAAgAAAAAAAAD6/xAAAAAAAAAAAAD4/xAAAAAAAAAAAAD3/xAAAAAAAAAAAAD3/w8AAAAAAAAAAAD4/w8AAAAAAAAAAAD7/xEAAAAAAAAAAAD8/xEAAAAAAAAAAAD9/xEAAAAAAAAAAAD+/xEAAAAAAAAAAAD6/xIAAAAAAAAAAAD7/xIAAgAAAAAAAAD8/xIAAgAAAAAAAAD9/xIAAgAAAAAAAAD+/xIAAgAAAAAAAAD//xIAAAAAAAAAAADx/xAAAAAAAAAAAADz/xAAAAAAAAAAAAD1/xAAAAAAAAAAAADw/xIAAgAAAAAAAADx/xIAAAAAAAAAAADy/xIAAAAAAAAAAADz/xIAAAAAAAAAAAD0/xIAAAAAAAAAAAD1/xIAAAAAAAAAAAD2/xIAAAAAAAAAAAD4/xIAAAAAAAAAAAABABIAAAAAAAAAAAACABIAAAAAAAAAAAAEABIAAAAAAAAAAAAEABEAAAAAAAAAAAAEABAAAAAAAAAAAAAEAA8AAAAAAAAAAAAFAA8AAAAAAAAAAAAFABAAAAAAAAAAAAAFABEAAAAAAAAAAAAFABIAAAAAAAAAAAAFAA0AAAAAAAAAAAAFAAwAAAAAAAAAAAAFAAsAAAAAAAAAAAAGAA0AAgAAAAAAAAAHAA0AAgAAAAAAAAAHAAwAAAAAAAAAAAAHAAsAAAAAAAAAAAAIAA0AAAAAAAAAAAAJAA0AAAAAAAAAAAAJAAwAAAAAAAAAAAAJAAsAAAAAAAAAAAAKAA0AAgAAAAAAAAALAA0AAgAAAAAAAAALAAwAAAAAAAAAAAALAAsAAAAAAAAAAAAMAA0AAAAAAAAAAAANAA0AAAAAAAAAAAANAAwAAAAAAAAAAAANAAsAAAAAAAAAAAAHAA8AAAAAAAAAAAAHABAAAAAAAAAAAAAHABEAAgAAAAAAAAAGABEAAAAAAAAAAAAHABIAAAAAAAAAAAAIABEAAgAAAAAAAAAJABEAAAAAAAAAAAAJABAAAAAAAAAAAAAJAA8AAAAAAAAAAAAJABIAAAAAAAAAAAAKABEAAAAAAAAAAAALABIAAAAAAAAAAAALABEAAgAAAAAAAAALABAAAAAAAAAAAAALAA8AAAAAAAAAAAAMABEAAgAAAAAAAAANABEAAAAAAAAAAAANAA8AAAAAAAAAAAANABAAAAAAAAAAAAANABIAAAAAAAAAAAAPAAkAAAAAAAAAAAAPAAoAAAAAAAAAAAAPAAwAAAAAAAAAAAAPAA0AAAAAAAAAAAAPAA4AAAAAAAAAAAAPAA8AAAAAAAAAAAAPABIAAAAAAAAAAAAPAAgAAgAAAAAAAAAPABAAAAAAAAAAAAAQAA8AAAAAAAAAAAAQAA4AAAAAAAAAAAAQAA0AAAAAAAAAAAD9//X/AAAAAAAAAAD9//T/AgAAAAAAAAD///X/AAAAAAAAAAABAPX/AAAAAAAAAAADAPX/AAAAAAAAAAD///P/AgAAAAAAAAABAPP/AAAAAAAAAAADAPP/AAAAAAAAAAAFAPX/AAAAAAAAAAAFAPP/AAAAAAAAAAAFAPH/AgAAAAAAAAADAPH/AAAAAAAAAAABAPH/AAAAAAAAAAD///H/AAAAAAAAAAAHAPb/AgAAAAAAAAAHAPX/AAAAAAAAAAAHAPT/AAAAAAAAAAAIAPT/AAAAAAAAAAAIAPX/AAAAAAAAAAAIAPb/AAAAAAAAAAAIAPL/AAAAAAAAAAAHAPL/AgAAAAAAAAAHAPH/AgAAAAAAAAAIAPH/AAAAAAAAAAAKAPT/AgAAAAAAAAAKAPX/AAAAAAAAAAAMAPX/AAAAAAAAAAANAPX/AAAAAAAAAAAOAPX/AAAAAAAAAAAOAPT/AAAAAAAAAAAOAPb/AAAAAAAAAAALAPP/AgAAAAAAAAAMAPP/AAAAAAAAAAAKAPP/AgAAAAAAAAAJAPH/AAAAAAAAAAAKAPH/AAAAAAAAAAAMAPH/AAAAAAAAAAANAPH/AgAAAAAAAAAOAPH/AgAAAAAAAAAOAPL/AgAAAAAAAAD9//P/AgAAAAAAAAD9//L/AAAAAAAAAAD8//L/AAAAAAAAAAD8//P/AAAAAAAAAAD8//H/AAAAAAAAAAD6//L/AAAAAAAAAAD6//H/AAAAAAAAAAD3//L/AgAAAAAAAAD4//L/AAAAAAAAAAD2//L/AgAAAAAAAADz//L/AAAAAAAAAAD0//L/AAAAAAAAAADy//L/AAAAAAAAAADy//H/AAAAAAAAAADz//H/AAAAAAAAAAD3//H/AAAAAAAAAADx//X/AgAAAAAAAADx//T/AgAAAAAAAADv//f/AAAAAAAAAADv//b/AAAAAAAAAADv//X/AAAAAAAAAADv//T/AAAAAAAAAADw//L/AAAAAAAAAADw//H/AAAAAAAAAADv//P/AAAAAAAAAADv//L/AAAAAAAAAADv//H/AgAAAAAAAADv//D/AgAAAAAAAADw//D/AgAAAAAAAADy//D/AAAAAAAAAADz//D/AAAAAAAAAAD0//D/AAAAAAAAAAD1//D/AgAAAAAAAAD3//D/AgAAAAAAAAD2//D/AgAAAAAAAAAQAAsAAAAAAAAAAAAQAAoAAAAAAAAAAAAQAAkAAgAAAAAAAAAQAAgAAgAAAAAAAAAQAAcAAgAAAAAAAAAQAAYAAAAAAAAAAAAQAAUAAAAAAAAAAAAQAAQAAAAAAAAAAAAQAAwAAAAAAAAAAAAPAAcAAgAAAAAAAAAPAAYAAgAAAAAAAAAPAAUAAAAAAAAAAAAPAAQAAAAAAAAAAAAPAAMAAAAAAAAAAAAPAAIAAAAAAAAAAAAPAAEAAAAAAAAAAAAPAAAAAAAAAAAAAAAQAP//AAAAAAAAAADv//j/AgAAAAAAAADv//n/AgAAAAAAAADv//r/AgAAAAAAAADv//v/AAAAAAAAAADv//z/AAAAAAAAAADv//3/AAAAAAAAAADv//7/AAAAAAAAAADv////AgAAAAAAAADv/wAAAgAAAAAAAADv/wEAAAAAAAAAAADv/wIAAAAAAAAAAADv/wMAAgAAAAAAAADu/wMAAgAAAAAAAADu/wQAAgAAAAAAAADu/wUAAAAAAAAAAADu/wYAAAAAAAAAAADu/wcAAAAAAAAAAADv/wQAAgAAAAAAAADv/wUAAgAAAAAAAADv/wYAAAAAAAAAAADv/wcAAAAAAAAAAADv/wgAAAAAAAAAAADv/wkAAAAAAAAAAADv/woAAAAAAAAAAADv/wsAAAAAAAAAAADv/wwAAAAAAAAAAADv/w0AAAAAAAAAAADv/w4AAAAAAAAAAADv/w8AAAAAAAAAAADv/xAAAgAAAAAAAADv/xEAAgAAAAAAAADv/xIAAgAAAAAAAADu/xIAAgAAAAAAAADu/xEAAgAAAAAAAADu/xAAAAAAAAAAAADu/w8AAAAAAAAAAADu/w4AAAAAAAAAAADu/w0AAAAAAAAAAADu/wwAAAAAAAAAAADu/wsAAAAAAAAAAADu/woAAAAAAAAAAADu/wkAAAAAAAAAAADu/wgAAAAAAAAAAADu/wIAAgAAAAAAAADu/wEAAAAAAAAAAADu/wAAAAAAAAAAAADu////AAAAAAAAAADu//7/AAAAAAAAAADu//3/AAAAAAAAAADu//z/AAAAAAAAAADu//v/AgAAAAAAAADu//r/AgAAAAAAAADu//n/AgAAAAAAAADu//j/AgAAAAAAAADu//f/AAAAAAAAAADu//b/AAAAAAAAAADu//X/AAAAAAAAAADu//T/AAAAAAAAAADu//P/AAAAAAAAAADu//L/AAAAAAAAAADu//H/AgAAAAAAAADu//D/AgAAAAAAAAAQAAMAAAAAAAAAAAAQAAIAAAAAAAAAAAAQAAEAAAAAAAAAAAAQAAAAAAAAAAAAAAAQAP7/AgAAAAAAAAAQAP3/AgAAAAAAAAAQAPz/AgAAAAAAAAAQAPv/AAAAAAAAAAAQAPr/AAAAAAAAAAAQAPn/AAAAAAAAAAAQAPj/AAAAAAAAAAAQAPf/AAAAAAAAAAAQAPb/AgAAAAAAAAAQAPX/AgAAAAAAAAAQAPT/AAAAAAAAAAAQAPP/AAAAAAAAAAAQAPL/AAAAAAAAAAAQAPH/AAAAAAAAAAAPAPH/AgAAAAAAAAAPAPL/AgAAAAAAAAAPAPP/AAAAAAAAAAAPAPT/AAAAAAAAAAAPAPX/AgAAAAAAAAAPAPb/AgAAAAAAAAAPAPf/AgAAAAAAAAAPAPj/AgAAAAAAAAAPAPn/AAAAAAAAAAAPAPr/AAAAAAAAAAAPAPv/AgAAAAAAAAAPAPz/AgAAAAAAAAAPAP3/AgAAAAAAAAAPAP7/AgAAAAAAAAAPAP//AgAAAAAAAAAQABAAAAAAAAAAAAAQABEAAgAAAAAAAAAQABIAAgAAAAAAAAAPAAsAAAAAAAAAAAAPABEAAAAAAAAAAAAGAPb/AgAAAAAAAAD+//T/AgAAAAAAAAD+//P/AgAAAAAAAAD+//L/AgAAAAAAAAD///T/AgAAAAAAAAD+//X/AgAAAAAAAAD7//b/AgAAAAAAAAD2//H/AgAAAAAAAADw//T/AgAAAAAAAADx//b/AgAAAAAAAADw//b/AgAAAAAAAADw//X/AgAAAAAAAAAGAPL/AgAAAAAAAAAGAPH/AgAAAAAAAAALAPT/AgAAAAAAAAAMAAwAAgAAAAAAAAAKAAwAAgAAAAAAAAAIAAwAAgAAAAAAAAAGAAwAAgAAAAAAAAAGABAAAgAAAAAAAAAIABAAAgAAAAAAAAAKABAAAgAAAAAAAAAMABAAAgAAAAAAAAD6/xEAAgAAAAAAAAD//xEAAgAAAAAAAAD2/w8AAgAAAAAAAAD1/w8AAgAAAAAAAAAMAAkAAAAAAAAAAAAMAAgAAAAAAAAAAAD6//D/AAAAAAAAAAD7//D/AAAAAAAAAAD8//D/AAAAAAAAAAAQAPD/AgAAAAAAAAAPAPD/AgAAAAAAAAAOAPD/AgAAAAAAAAANAPD/AAAAAAAAAAAMAPD/AAAAAAAAAAAQAO//AAAAAAAAAAAPAO//AgAAAAAAAAAOAO//AAAAAAAAAAANAO//AAAAAAAAAAAMAO//AAAAAAAAAAALAO//AAAAAAAAAAAKAO//AAAAAAAAAAAJAO//AAAAAAAAAAAIAO//AAAAAAAAAAAHAO//AAAAAAAAAAAGAO//AAAAAAAAAAAFAO//AAAAAAAAAAAEAO//AAAAAAAAAAADAO//AAAAAAAAAAACAO//AAAAAAAAAAABAO//AAAAAAAAAAAAAO//AAAAAAAAAAD//+//AAAAAAAAAAD+/+//AAAAAAAAAAD9/+//AAAAAAAAAAD8/+//AAAAAAAAAAD7/+//AAAAAAAAAAD6/+//AAAAAAAAAAD5/+//AAAAAAAAAAD4/+//AAAAAAAAAAD3/+//AgAAAAAAAAD2/+//AgAAAAAAAAD1/+//AAAAAAAAAAD0/+//AAAAAAAAAADz/+//AAAAAAAAAADy/+//AAAAAAAAAADx/+//AAAAAAAAAADw/+//AAAAAAAAAADv/+//AgAAAAAAAADu/+//AgAAAAAAAADx//D/AgAAAAAAAADx//H/AgAAAAAAAAD+//H/AAAAAAAAAADu/xMAAAAAAAAAAADv/xMAAgAAAAAAAADw/xMAAgAAAAAAAADx/xMAAgAAAAAAAADy/xMAAAAAAAAAAADz/xMAAAAAAAAAAAD0/xMAAAAAAAAAAAD1/xMAAAAAAAAAAAD2/xMAAAAAAAAAAAD3/xMAAAAAAAAAAAD4/xMAAAAAAAAAAAD5/xMAAgAAAAAAAAD6/xMAAgAAAAAAAAD7/xMAAgAAAAAAAAD8/xMAAAAAAAAAAAD9/xMAAAAAAAAAAAD+/xMAAAAAAAAAAAD//xMAAAAAAAAAAAAPABMAAgAAAAAAAAAQABMAAgAAAAAAAAAQABQAAgAAAAAAAAAPABQAAgAAAAAAAAAOABQAAgAAAAAAAAANABQAAAAAAAAAAAAMABQAAAAAAAAAAAALABQAAAAAAAAAAAAKABQAAAAAAAAAAAAJABQAAAAAAAAAAAAIABQAAAAAAAAAAAAHABQAAAAAAAAAAAAGABQAAAAAAAAAAAAFABQAAAAAAAAAAAAEABQAAAAAAAAAAAADABQAAAAAAAAAAAACABQAAAAAAAAAAAABABQAAAAAAAAAAAAAABQAAAAAAAAAAAD//xQAAAAAAAAAAAD+/xQAAAAAAAAAAAD9/xQAAAAAAAAAAAD8/xQAAAAAAAAAAAD7/xQAAAAAAAAAAAD6/xQAAAAAAAAAAAD5/xQAAAAAAAAAAAD4/xQAAAAAAAAAAAD3/xQAAAAAAAAAAAD2/xQAAAAAAAAAAAD1/xQAAAAAAAAAAAD0/xQAAAAAAAAAAADz/xQAAAAAAAAAAADy/xQAAgAAAAAAAADx/xQAAgAAAAAAAADw/xQAAAAAAAAAAADv/xQAAAAAAAAAAADu/xQAAAAAAAAAAAA=")
+tile_set = SubResource("TileSet_5h11f")
+
+[node name="Navegação" type="NavigationRegion2D" parent="Mapa" unique_id=790427611]
+position = Vector2(13, -35)
+navigation_polygon = SubResource("NavigationPolygon_jfmnd")
+
+[node name="Sound" type="AudioStreamPlayer2D" parent="Mapa" unique_id=80638330]
+position = Vector2(-200, -40)
+stream = ExtResource("4_x72hi")
+
+[node name="Chave_1" type="Area2D" parent="Mapa" unique_id=72486711 groups=["Chaves"]]
+position = Vector2(-200, -40)
+script = SubResource("GDScript_xcmm7")
+
+[node name="Chave_Vermelha" type="Sprite2D" parent="Mapa/Chave_1" unique_id=176841052]
+z_index = 2
+texture_filter = 1
+texture = ExtResource("3_xcmm7")
+
+[node name="HitBox" type="CollisionShape2D" parent="Mapa/Chave_1" unique_id=1929881364]
+shape = SubResource("RectangleShape2D_bx8n8")
+debug_color = Color(1, 0, 0, 0.41960785)
+
+[node name="Chave_2" type="Area2D" parent="Mapa" unique_id=1373444764 groups=["Chaves"]]
+position = Vector2(232, -200)
+script = SubResource("GDScript_xcmm7")
+
+[node name="Chave_Vermelha" type="Sprite2D" parent="Mapa/Chave_2" unique_id=328196631]
+z_index = 2
+texture_filter = 1
+texture = ExtResource("3_xcmm7")
+
+[node name="HitBox" type="CollisionShape2D" parent="Mapa/Chave_2" unique_id=727200987]
+shape = SubResource("RectangleShape2D_bx8n8")
+debug_color = Color(1, 0, 0, 0.41960785)
+
+[node name="Chave_3" type="Area2D" parent="Mapa" unique_id=2073834144 groups=["Chaves"]]
+position = Vector2(136, 296)
+script = SubResource("GDScript_xcmm7")
+
+[node name="Chave_Vermelha" type="Sprite2D" parent="Mapa/Chave_3" unique_id=628015900]
+z_index = 2
+texture_filter = 1
+texture = ExtResource("3_xcmm7")
+
+[node name="HitBox" type="CollisionShape2D" parent="Mapa/Chave_3" unique_id=1722792263]
+shape = SubResource("RectangleShape2D_bx8n8")
+debug_color = Color(1, 0, 0, 0.41960785)
+
+[node name="Chave_4" type="Area2D" parent="Mapa" unique_id=1793595245 groups=["Chaves"]]
+position = Vector2(-8, 168)
+script = SubResource("GDScript_xcmm7")
+
+[node name="Chave_Vermelha" type="Sprite2D" parent="Mapa/Chave_4" unique_id=1585059127]
+z_index = 2
+texture_filter = 1
+texture = ExtResource("3_xcmm7")
+
+[node name="HitBox" type="CollisionShape2D" parent="Mapa/Chave_4" unique_id=279680080]
+shape = SubResource("RectangleShape2D_bx8n8")
+debug_color = Color(1, 0, 0, 0.41960785)
+
+[node name="Chave_5" type="Area2D" parent="Mapa" unique_id=886962744 groups=["Chaves"]]
+position = Vector2(88, 56)
+script = SubResource("GDScript_xcmm7")
+
+[node name="Chave_Vermelha" type="Sprite2D" parent="Mapa/Chave_5" unique_id=535827580]
+z_index = 2
+texture_filter = 1
+texture = ExtResource("3_xcmm7")
+
+[node name="HitBox" type="CollisionShape2D" parent="Mapa/Chave_5" unique_id=111882545]
+shape = SubResource("RectangleShape2D_bx8n8")
+debug_color = Color(1, 0, 0, 0.41960785)
+
+[node name="Chave_6" type="Area2D" parent="Mapa" unique_id=1733699356 groups=["Chaves"]]
+position = Vector2(-40, -232)
+script = SubResource("GDScript_xcmm7")
+
+[node name="Chave_Vermelha" type="Sprite2D" parent="Mapa/Chave_6" unique_id=1541688658]
+z_index = 2
+texture_filter = 1
+texture = ExtResource("3_xcmm7")
+
+[node name="HitBox" type="CollisionShape2D" parent="Mapa/Chave_6" unique_id=62561692]
+shape = SubResource("RectangleShape2D_bx8n8")
+debug_color = Color(1, 0, 0, 0.41960785)
+
+[node name="Chave_7" type="Area2D" parent="Mapa" unique_id=1833752522 groups=["Chaves"]]
+position = Vector2(-248, 248)
+script = SubResource("GDScript_xcmm7")
+
+[node name="Chave_Vermelha" type="Sprite2D" parent="Mapa/Chave_7" unique_id=1463190937]
+z_index = 2
+texture_filter = 1
+texture = ExtResource("3_xcmm7")
+
+[node name="HitBox" type="CollisionShape2D" parent="Mapa/Chave_7" unique_id=2080773664]
+shape = SubResource("RectangleShape2D_bx8n8")
+debug_color = Color(1, 0, 0, 0.41960785)
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=575722045 groups=["Player"]]
+z_index = 2
+script = SubResource("GDScript_5iqjx")
+
+[node name="Camera" type="Camera2D" parent="Player" unique_id=1111357140]
+zoom = Vector2(2.5, 2.5)
+
+[node name="FloorTexture" type="TextureRect" parent="Player/Camera" unique_id=845923524]
+texture_filter = 1
+offset_left = -231.0
+offset_top = -130.0
+offset_right = 231.0
+offset_bottom = 130.0
+texture = ExtResource("2_lkfvi")
+stretch_mode = 1
+
+[node name="Luz" type="PointLight2D" parent="Player/Camera" unique_id=849680515]
+color = Color(0.27450982, 0.41960785, 1, 1)
+energy = 0.25
+shadow_enabled = true
+texture = SubResource("GradientTexture2D_bx8n8")
+texture_scale = 4.0
+
+[node name="Chaves" type="Sprite2D" parent="Player/Camera" unique_id=315535393]
+z_index = 3
+texture_filter = 1
+position = Vector2(-190, 125.00001)
+scale = Vector2(3, 3)
+texture = ExtResource("3_xcmm7")
+offset = Vector2(-8.333332, -6.333332)
+
+[node name="Chaves_Total" type="Label" parent="Player/Camera" unique_id=1529695191]
+oversampling_with_scale = 2
+z_index = 3
+texture_filter = 1
+offset_left = -204.0
+offset_top = 88.0
+offset_right = -164.0
+offset_bottom = 111.0
+scale = Vector2(2, 2)
+theme_override_colors/font_color = Color(1, 0.2901961, 0.2901961, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+text = "0/4"
+script = SubResource("GDScript_yjiwx")
+
+[node name="Dias_Total" type="Label" parent="Player/Camera" unique_id=510672427]
+oversampling_with_scale = 2
+z_index = 3
+texture_filter = 1
+offset_left = -221.0
+offset_top = 74.0
+offset_right = -179.0
+offset_bottom = 97.0
+scale = Vector2(2, 2)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 8
+text = "Day 0"
+script = SubResource("GDScript_yjiwx")
+
+[node name="Morte_Ja_era" type="Label" parent="Player/Camera" unique_id=682340453]
+visible = false
+oversampling_with_scale = 2
+z_index = 3
+texture_filter = 1
+offset_left = -66.0
+offset_right = -4.0
+offset_bottom = 17.0
+scale = Vector2(2, 2)
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 12
+text = "YOU LOST!"
+horizontal_alignment = 1
+
+[node name="Void" type="TextureRect" parent="Player/Camera" unique_id=308864055]
+z_index = 2
+texture_filter = 1
+offset_left = -231.0
+offset_top = 113.99999
+offset_bottom = 121.99999
+scale = Vector2(2, 2)
+texture = ExtResource("5_yjiwx")
+stretch_mode = 1
+
+[node name="Sprite" type="Sprite2D" parent="Player" unique_id=254975017]
+texture_filter = 1
+position = Vector2(0, 1.4305115e-06)
+scale = Vector2(0.99999994, 1.0000001)
+texture = ExtResource("3_o8avw")
+
+[node name="HitBox" type="CollisionShape2D" parent="Player" unique_id=1481664315]
+shape = SubResource("RectangleShape2D_bx8n8")
+debug_color = Color(1, 0, 0, 0.41960785)
+
+[node name="Music" type="AudioStreamPlayer2D" parent="Player/HitBox" unique_id=1958190427]
+stream = ExtResource("7_jfmnd")
+autoplay = true
+parameters/looping = true
+
+[node name="TapBox" type="Area2D" parent="Player" unique_id=1344391005]
+
+[node name="HitBox" type="CollisionShape2D" parent="Player/TapBox" unique_id=530250841]
+shape = SubResource("RectangleShape2D_bx8n8")
+debug_color = Color(1, 0, 0, 0.41960785)
+
+[node name="Agente_1" type="CharacterBody2D" parent="." unique_id=1213201773]
+z_index = 2
+position = Vector2(-232, -200)
+script = SubResource("GDScript_jfmnd")
+
+[node name="Sprite" type="Sprite2D" parent="Agente_1" unique_id=1801556861]
+texture_filter = 1
+position = Vector2(0, 9.536743e-07)
+scale = Vector2(0.99999994, 1.0000001)
+texture = ExtResource("7_3oa0t")
+
+[node name="HitBox" type="CollisionShape2D" parent="Agente_1" unique_id=1241667766]
+shape = SubResource("RectangleShape2D_x72hi")
+debug_color = Color(1, 0, 0, 0.41960785)
+
+[node name="Agente" type="NavigationAgent2D" parent="Agente_1" unique_id=1873757113]
+avoidance_enabled = true
+
+[node name="TapBox" type="Area2D" parent="Agente_1" unique_id=1675410985]
+script = SubResource("GDScript_bx8n8")
+
+[node name="HitBox" type="CollisionShape2D" parent="Agente_1/TapBox" unique_id=1238686339]
+shape = SubResource("RectangleShape2D_b7har")
+debug_color = Color(1, 0, 0, 0.41960785)
+
+[node name="Agente_2" type="CharacterBody2D" parent="." unique_id=957321445]
+z_index = 2
+position = Vector2(232, 312)
+script = SubResource("GDScript_jfmnd")
+
+[node name="Sprite" type="Sprite2D" parent="Agente_2" unique_id=555559832]
+texture_filter = 1
+position = Vector2(0, 9.536743e-07)
+scale = Vector2(0.99999994, 1.0000001)
+texture = ExtResource("7_3oa0t")
+
+[node name="HitBox" type="CollisionShape2D" parent="Agente_2" unique_id=285322496]
+shape = SubResource("RectangleShape2D_noisy")
+debug_color = Color(1, 0, 0, 0.41960785)
+
+[node name="Agente" type="NavigationAgent2D" parent="Agente_2" unique_id=1607608019]
+avoidance_enabled = true
+
+[node name="TapBox" type="Area2D" parent="Agente_2" unique_id=1384621517]
+script = SubResource("GDScript_bx8n8")
+
+[node name="HitBox" type="CollisionShape2D" parent="Agente_2/TapBox" unique_id=555224254]
+shape = SubResource("RectangleShape2D_b7har")
+debug_color = Color(1, 0, 0, 0.41960785)
